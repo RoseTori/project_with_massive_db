@@ -1,6 +1,7 @@
 package com.db.db.services.interfaces;
 
 
+import com.db.db.dtos.responses.DeptEmpResponseDTO;
 import com.db.db.models.DeptEmp;
 import com.db.db.models.DeptEmpId;
 import org.springframework.data.domain.Page;
@@ -14,7 +15,7 @@ public interface DeptEmpService {
 
     Optional<DeptEmp> findById(DeptEmpId id);
 
-    Page<DeptEmp> findAll(DeptEmp filter, Pageable pageable);
+    Page<DeptEmp> findAll(Pageable pageable);
 
     void deleteById(DeptEmpId id);
 }

@@ -27,8 +27,9 @@ public class DeptEmpServiceImpl implements DeptEmpService {
         return deptEmpRepository.findById(deptEmpId);
     }
 
+
     @Override
-    public Page<DeptEmp> findAll(DeptEmp filter, Pageable pageable) {
+    public Page<DeptEmp> findAll(Pageable pageable) {
         return deptEmpRepository.findAll(pageable);
     }
 

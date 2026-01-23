@@ -34,6 +34,11 @@ public class DeptEmpServiceImpl implements DeptEmpService {
     }
 
     @Override
+    public boolean isExists(DeptEmpId deptEmpId) {
+        return  deptEmpRepository.existsById(deptEmpId);
+    }
+
+    @Override
     public void deleteById(DeptEmpId id) {
         deptEmpRepository.deleteById(id);
     }

@@ -27,8 +27,13 @@ public class DepartmentServiceImpl implements DepartmentService {
     }
 
     @Override
-    public Page<Department> findAll(Department filter, Pageable pageable) {
+    public Page<Department> findAll(Pageable pageable) {
         return departmentRepository.findAll(pageable);
+    }
+
+    @Override
+    public boolean isExists(String id) {
+        return departmentRepository.existsById(id);
     }
 
     @Override

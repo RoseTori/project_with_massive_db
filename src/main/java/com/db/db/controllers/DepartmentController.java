@@ -19,7 +19,6 @@ import java.util.Optional;
 @RestController("/api/department")
 @RequiredArgsConstructor
 public class DepartmentController {
-    private final DepartmentRepository departmentRepository;
     private final DepartmentMapper departmentMapper;
     private final DepartmentService departmentService;
 
@@ -27,7 +26,7 @@ public class DepartmentController {
     public ResponseEntity<DepartmentResponseDTO> save(@RequestBody DepartmentRequestDTO department) {
 
         Department entity = departmentMapper.toEntity(department);
-        entity = departmentRepository.save(entity);
+        entity = departmentService.save(entity);
         DepartmentResponseDTO dto = departmentMapper.toResponse(entity);
 
         return new ResponseEntity<>(dto, HttpStatus.CREATED);
@@ -35,7 +34,7 @@ public class DepartmentController {
 
     @GetMapping("/{id}")
     public ResponseEntity<DepartmentResponseDTO> findById(@PathVariable("id") String id) {
-        Optional<Department> department = departmentRepository.findById(id);
+        Optional<Department> department = departmentService.findById(id);
         return department.map(result -> {
             DepartmentResponseDTO dto = departmentMapper.toResponse(result);
             return new ResponseEntity<>(dto, HttpStatus.OK);
@@ -44,7 +43,7 @@ public class DepartmentController {
 
     @GetMapping
     public ResponseEntity<Page<DepartmentResponseDTO>> listAll(Pageable pageable) {
-        Page<Department> found = departmentRepository.findAll(pageable);
+        Page<Department> found = departmentService.findAll(pageable);
         Page<DepartmentResponseDTO> dtoPage = found.map(departmentMapper::toResponse);
         return new ResponseEntity<>(dtoPage, HttpStatus.OK);
     }
@@ -52,10 +51,10 @@ public class DepartmentController {
     @PutMapping("/{id}")
     public ResponseEntity<DepartmentResponseDTO> update(@PathVariable("id") String id, @RequestBody DepartmentUpdateDTO department) {
 
-        return departmentRepository.findById(id)
+        return departmentService.findById(id)
                 .map(existingEntity -> {
                     departmentMapper.updateEntity(department, existingEntity);
-                    Department savedDepartment = departmentRepository.save(existingEntity);
+                    Department savedDepartment = departmentService.save(existingEntity);
                     DepartmentResponseDTO dto = departmentMapper.toResponse(savedDepartment);
                     return new ResponseEntity<>(dto, HttpStatus.OK);
                 }).orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
@@ -63,10 +62,10 @@ public class DepartmentController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<DepartmentResponseDTO> delete(@PathVariable("id") String id) {
-        if (!departmentRepository.existsById(id)) {
+        if (!departmentService.isExists(id)) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
-        departmentRepository.deleteById(id);
+        departmentService.deleteById(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }

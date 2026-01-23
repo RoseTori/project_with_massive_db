@@ -17,5 +17,7 @@ public interface DeptEmpService {
 
     Page<DeptEmp> findAll(Pageable pageable);
 
+    boolean isExists(DeptEmpId id);
+
     void deleteById(DeptEmpId id);
 }

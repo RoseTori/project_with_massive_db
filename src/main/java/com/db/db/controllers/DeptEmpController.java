@@ -23,7 +23,6 @@ public class DeptEmpController {
 
     private final DeptEmpMapper deptEmpMapper;
     private final DeptEmpService deptEmpService;
-    private final DeptEmpRepository deptEmpRepository;
 
     @PostMapping
     public ResponseEntity<DeptEmpResponseDTO> create(@RequestBody DeptEmpRequestDTO deptEmp) {
@@ -62,7 +61,7 @@ public class DeptEmpController {
 
     @DeleteMapping
     public ResponseEntity<DeptEmpResponseDTO> delete(@PathVariable("id") DeptEmpId id) {
-        if (!deptEmpRepository.existsById(id)) {
+        if (!deptEmpService.isExists(id)) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
         deptEmpService.deleteById(id);

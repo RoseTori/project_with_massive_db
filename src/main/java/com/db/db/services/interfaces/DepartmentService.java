@@ -12,7 +12,9 @@ public interface DepartmentService {
 
     Optional<Department> findById(String id);
 
-    Page<Department> findAll(Department filter, Pageable pageable);
+    Page<Department> findAll(Pageable pageable);
+
+    boolean isExists(String id);
 
     void deleteById(String id);
 }

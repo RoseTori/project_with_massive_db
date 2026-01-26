@@ -3,6 +3,7 @@ package com.db.db.controllers;
 import com.db.db.dtos.requests.DepartmentRequestDTO;
 import com.db.db.dtos.requests.DepartmentUpdateDTO;
 import com.db.db.dtos.requests.DeptManagerUpdateDTO;
+import com.db.db.dtos.requests.EmployeeRequestDTO;
 import com.db.db.dtos.responses.DeptManagerResponseDTO;
 import com.db.db.mapper.DeptManagerMapper;
 import com.db.db.models.DeptManager;
@@ -22,6 +23,24 @@ import java.util.Optional;
 public class DeptManagerController {
     private final DeptManagerService deptManagerService;
     private final DeptManagerMapper deptManagerMapper;
+
+    @PostMapping("/department/{deptNo}/managers")
+    public ResponseEntity<DeptManagerResponseDTO> createEmployeeAndAssignAsManager(
+            @PathVariable("deptNo") String deptNo,
+            @RequestBody EmployeeRequestDTO employeeDTO) {
+
+        DeptManager savedAssignment = deptManagerService.createAndAssign(deptNo, employeeDTO);
+
+        return new ResponseEntity<>(deptManagerMapper.toResponse(savedAssignment), HttpStatus.CREATED);
+    }
+
+    @PostMapping("/{deptNo}/managers/{empNo}")
+    public ResponseEntity<DeptManagerResponseDTO> assignExistingEmployeeAsManager(
+            @PathVariable("deptNo") String deptNo,
+            @PathVariable("id") Integer Id) {
+        DeptManager saved = deptManagerService.assignExisting(deptNo, Id);
+        return new ResponseEntity<>(deptManagerMapper.toResponse(saved), HttpStatus.OK);
+    }
 
 
     @GetMapping("/{id}")

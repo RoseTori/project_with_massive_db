@@ -1,8 +1,7 @@
 package com.db.db.models;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -12,6 +11,9 @@ import java.time.LocalDate;
 @Setter
 @Entity
 @Table(name = "dept_manager")
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class DeptManager {
     @EmbeddedId
     private DeptManagerId id;

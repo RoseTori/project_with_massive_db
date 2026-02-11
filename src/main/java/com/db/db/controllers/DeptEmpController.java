@@ -33,7 +33,7 @@ public class DeptEmpController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<DeptEmpResponseDTO> findById(@PathVariable("id") DeptEmpId id) {
+    public ResponseEntity<DeptEmpResponseDTO> readById(@PathVariable("id") DeptEmpId id) {
         Optional<DeptEmp> found = deptEmpService.findById(id);
         return found.map(result -> {
             DeptEmpResponseDTO dto = deptEmpMapper.toResponse(result);
@@ -42,7 +42,7 @@ public class DeptEmpController {
     }
 
     @GetMapping("/")
-    public ResponseEntity<Page<DeptEmpResponseDTO>> listAll(Pageable pageable) {
+    public ResponseEntity<Page<DeptEmpResponseDTO>> readAll(Pageable pageable) {
         Page<DeptEmp> found = deptEmpService.findAll(pageable);
         Page<DeptEmpResponseDTO> dtoPage = found.map(deptEmpMapper::toResponse);
         return  new ResponseEntity<>(dtoPage, HttpStatus.OK);

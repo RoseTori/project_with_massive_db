@@ -34,7 +34,7 @@ public class SalaryController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<SalaryResponseDTO> getSalary(@PathVariable("id")SalaryId id) {
+    public ResponseEntity<SalaryResponseDTO> readById(@PathVariable("id")SalaryId id) {
         Optional<Salary> salary = salaryService.findById(id);
         return salary.map(result -> {
             SalaryResponseDTO dto = salaryMapper.toResponse(result);
@@ -43,7 +43,7 @@ public class SalaryController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<SalaryResponseDTO>> getAllSalary(Pageable pageable) {
+    public ResponseEntity<Page<SalaryResponseDTO>> readAll(Pageable pageable) {
         Page<Salary> salaries = salaryService.findAll(pageable);
         Page<SalaryResponseDTO> dto = salaries.map(salaryMapper::toResponse);
         return new ResponseEntity<>(dto, HttpStatus.OK);
@@ -51,7 +51,7 @@ public class SalaryController {
 
 
     @PutMapping("/{id}")
-    public ResponseEntity<SalaryResponseDTO> updateSalary(@PathVariable("id") SalaryId salaryId, @RequestBody SalaryUpdateDTO salaryUpdateDTO) {
+    public ResponseEntity<SalaryResponseDTO> update(@PathVariable("id") SalaryId salaryId, @RequestBody SalaryUpdateDTO salaryUpdateDTO) {
         return salaryService.findById(salaryId)
                 .map(existingEntity -> {
                     salaryMapper.updateEntity(salaryUpdateDTO, existingEntity);
@@ -62,7 +62,7 @@ public class SalaryController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void>  deleteSalary(@PathVariable("id") SalaryId salaryId) {
+    public ResponseEntity<Void>  delete(@PathVariable("id") SalaryId salaryId) {
         if(!salaryService.isExists(salaryId)) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }

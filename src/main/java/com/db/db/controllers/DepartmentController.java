@@ -16,8 +16,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
 
-@RestController("/api/department")
+@RestController
 @RequiredArgsConstructor
+@RequestMapping("/api/dept-emp")
 public class DepartmentController {
     private final DepartmentMapper departmentMapper;
     private final DepartmentService departmentService;

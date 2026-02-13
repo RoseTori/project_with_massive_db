@@ -18,8 +18,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
 
-@RestController("/api/titles")
+@RestController
 @RequiredArgsConstructor
+@RequestMapping("/api/title")
 public class TitleController {
     private final TitleService titleService;
     private final TitleMapper titleMapper;

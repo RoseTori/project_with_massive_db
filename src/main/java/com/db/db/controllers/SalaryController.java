@@ -17,8 +17,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
 
-@RestController("/api/salary")
+@RestController
 @RequiredArgsConstructor
+@RequestMapping("/api/salary")
 public class SalaryController {
     private final SalaryService salaryService;
     private final SalaryMapper salaryMapper;
